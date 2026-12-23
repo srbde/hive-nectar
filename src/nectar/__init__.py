@@ -26,6 +26,7 @@ __all__ = [
     "vote",
     "message",
     "comment",
+    "cortex_signal",
     "discussions",
     "witness",
     "profile",
