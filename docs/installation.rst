@@ -1,6 +1,12 @@
 Installation
 ============
-The minimal working python version is 3.10
+The minimal working python version is 3.10. Supported versions: Python 3.10 to 3.13.
+
+.. note::
+
+   Python 3.14: installation currently fails because the dependency ``coincurve``
+   has no release for 3.14 yet. See https://github.com/srbde/hive-nectar/issues/71
+   for a tested workaround and the current status.
 
 nectar can be installed parallel to python-steem/beem.
 
