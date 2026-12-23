@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Docs
+
+- **Python versions**: removed the Python 3.14 classifier and documented the 3.14 install problem (`coincurve` has no 3.14 release yet; see issue #71). The classifier returns once a `coincurve` release supports 3.14 and CI covers it.
+
 ### Fixes (long-running client lifecycle)
 
 - **Hard close**: `GrapheneRPC.close()` / `aclose()` now mark the client closed. Subsequent `rpcconnect()`, `next()`, `rpcexec()`, and request sends raise `RPCClosed` instead of silently recreating sessions (which leaked FDs under rebuild loops).

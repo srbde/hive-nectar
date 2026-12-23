@@ -47,7 +47,10 @@ Nectar removes the condenser API legacy wrappers and local JSON specs that accum
 
 ## 🚀 Quick Start
 
-Requires Python >= 3.10.
+Requires Python >= 3.10. Supported: 3.10 to 3.13.
+
+> **Python 3.14:** installation currently fails because a dependency (`coincurve`) has no release for 3.14 yet.
+> A tested workaround and status are in [issue #71](https://github.com/srbde/hive-nectar/issues/71).
 
 ```bash
 pip install hive-nectar
