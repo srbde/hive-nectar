@@ -27,9 +27,12 @@ from .operationids import operations
 default_prefix = "STM"
 
 
-def value_to_decimal(value: str | float | int, decimal_places: int) -> decimal.Decimal:
+def value_to_decimal(
+    value: str | float | int | decimal.Decimal, decimal_places: int
+) -> decimal.Decimal:
     decimal.getcontext().rounding = decimal.ROUND_DOWN  # define rounding method
-    return decimal.Decimal(str(float(value))).quantize(decimal.Decimal(f"1e-{decimal_places}"))
+    dec = value if isinstance(value, decimal.Decimal) else decimal.Decimal(str(value))
+    return dec.quantize(decimal.Decimal(f"1e-{decimal_places}"))
 
 
 class Amount:
@@ -60,14 +63,11 @@ class Amount:
                         self.asset = asset["asset"]
             if self.precision is None:
                 raise Exception("Asset unknown")
-            self.amount = round(
-                value_to_decimal(float(self.amount), self.precision) * 10**self.precision
-            )
+            self.amount = round(value_to_decimal(self.amount, self.precision) * 10**self.precision)
             # Workaround to allow transfers in HIVE
 
-            self.str_repr = "{:.{}f} {}".format(
-                (float(self.amount) / 10**self.precision), self.precision, self.symbol
-            )
+            scaled = decimal.Decimal(self.amount) / decimal.Decimal(10**self.precision)
+            self.str_repr = f"{scaled:.{self.precision}f} {self.symbol}"
         elif isinstance(d, list):
             self.amount = d[0]
             self.asset = d[2]
