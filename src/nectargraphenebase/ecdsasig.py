@@ -202,12 +202,22 @@ def verify_message(
         message = bytes(message, "utf-8")
     if not isinstance(signature, bytes):
         signature = bytes(signature, "utf-8")
+    if len(signature) != 65:
+        log.info("Invalid signature length: expected 65, got %d", len(signature))
+        return None
     digest = hashfn(message).digest()
     sig = signature[1:]
     if recover_parameter is None:
-        recover_parameter = bytearray(signature)[0] - 4 - 27  # recover parameter only
-    if recover_parameter < 0:
-        log.info("Could not recover parameter")
+        header = signature[0]
+        if 31 <= header <= 34:
+            recover_parameter = header - 31
+        elif 27 <= header <= 30:
+            recover_parameter = header - 27
+        else:
+            log.info("Could not recover parameter: invalid header byte %d", header)
+            return None
+    elif not (0 <= recover_parameter <= 3):
+        log.info("Could not recover parameter: %d out of range", recover_parameter)
         return None
 
     p = recover_public_key(digest, sig, recover_parameter, message)
